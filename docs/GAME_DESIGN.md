@@ -1,212 +1,212 @@
 # Idle Isekai – Game Design (v0.1)
 
-> Stand: 13.12.2026 · Status: Entwurf zur Durchsicht vor Schritt 2 (Prototyp)
+> Updated: 2026-12-13 · Status: draft for review before step 2 (prototype)
 
-## 1. Vision in einem Satz
+## 1. Vision in one sentence
 
-Du wirst in eine Fantasywelt wiedergeboren und baust dir dort ein Leben auf: Dein Held kämpft automatisch, sammelt Rohstoffe und stellt Ausrüstung her, auch wenn das iPhone in der Tasche ist. Man öffnet die App für kurze Sessions (1–3 Minuten), sammelt Ertrag ein, trifft ein paar Entscheidungen und schließt sie wieder.
+You are reborn into a fantasy world and build a life there: your hero fights automatically, gathers resources and crafts gear, even while the iPhone is in your pocket. You open the app for short sessions (1–3 minutes), collect your gains, make a few decisions and close it again.
 
-**Design-Säulen**
+**Design pillars**
 
-1. **Kurze Sessions, langer Fortschritt:** Jede Session bringt sichtbar etwas (Level, neues Item, neue Zone).
-2. **Entscheidungen statt Klicken:** Der Spieler wählt *was* passiert (Aktivität, Ausrüstung, Zone), nicht *wie* (kein Tap-Spam).
-3. **Lebendige isometrische Welt:** Man sieht den Helden Holz hacken oder kämpfen, statt nur Zahlen.
-4. **Fair offline:** Offline-Fortschritt ist garantiert, aber gedeckelt, damit Wiederkommen lohnt.
+1. **Short sessions, long progression:** Every session yields something visible (level, new item, new zone).
+2. **Decisions, not clicking:** The player chooses *what* happens (activity, gear, zone), not *how* (no tap spam).
+3. **A living isometric world:** You watch the hero chop wood or fight instead of just numbers.
+4. **Fair offline play:** Offline progress is guaranteed but capped, so coming back pays off.
 
 ---
 
-## 2. Charaktererstellung
+## 2. Character creation
 
-Ein Bildschirm, in unter einer Minute erledigt.
+One screen, done in under a minute.
 
-| Auswahl | Optionen (Prototyp) | Wirkung |
+| Choice | Options (prototype) | Effect |
 |---|---|---|
-| Name | frei, 2–16 Zeichen | nur kosmetisch |
-| Aussehen | 2 Körpertypen × 4 Haarfarben × 3 Hauttöne | nur kosmetisch (Sprite-Tint) |
-| **Herkunft** (Leben vor dem Isekai) | Büroangestellter, Sportler, Gamer | kleiner Startbonus, siehe unten |
-| **Klasse** | Krieger, Waldläufer, Magier | Startwerte + Waffentyp |
+| Name | free text, 2–16 characters | cosmetic only |
+| Appearance | 2 body types × 4 hair colors × 3 skin tones | cosmetic only (sprite tint) |
+| **Origin** (life before the isekai) | Office Worker, Athlete, Gamer | small starting bonus, see below |
+| **Class** | Warrior, Ranger, Mage | starting stats + weapon type |
 
-**Herkunft (Flavour + kleiner Bonus):**
-- *Büroangestellter:* +10 % Ertrag bei Hintergrundaktivitäten („Excel-Effizienz“)
-- *Sportler:* +10 % max. HP
-- *Gamer:* +10 % EXP
+**Origin (flavour + small bonus):**
+- *Office Worker:* +10% yield from background activities ("spreadsheet efficiency")
+- *Athlete:* +10% max HP
+- *Gamer:* +10% EXP
 
-**Klassen (Startwerte bei Level 1):**
+**Classes (starting stats at level 1):**
 
-| Klasse | STR | DEX | INT | VIT | Waffe | Spielgefühl |
+| Class | STR | DEX | INT | VIT | Weapon | Feel |
 |---|---|---|---|---|---|---|
-| Krieger | 6 | 3 | 2 | 5 | Schwert | robust, Nahkampf |
-| Waldläufer | 3 | 6 | 3 | 4 | Bogen | schnell, kritische Treffer |
-| Magier | 2 | 3 | 7 | 4 | Stab | hoher Schaden, zerbrechlich |
+| Warrior | 6 | 3 | 2 | 5 | Sword | sturdy, melee |
+| Ranger | 3 | 6 | 3 | 4 | Bow | fast, critical hits |
+| Mage | 2 | 3 | 7 | 4 | Staff | high damage, fragile |
 
-Der Prolog: kurze Textszene (LKW, weißes Licht, Göttin), danach Spawn im Startdorf.
+Prologue: a short text scene (truck, white light, goddess), then the hero spawns in the starting village.
 
 ---
 
-## 3. Werte und Levelkurve
+## 3. Stats and level curve
 
-### Primärwerte
-- **STR** – Nahkampfschaden, Traglast
-- **DEX** – Angriffstempo, kritische Trefferchance, Fernkampfschaden
-- **INT** – Magieschaden, Crafting-Qualität
-- **VIT** – max. HP, HP-Regeneration
+### Primary stats
+- **STR** – melee damage, carry capacity
+- **DEX** – attack speed, crit chance, ranged damage
+- **INT** – magic damage, crafting quality
+- **VIT** – max HP, HP regeneration
 
-### Abgeleitete Werte
-| Wert | Formel |
+### Derived stats
+| Stat | Formula |
 |---|---|
-| Max. HP | `50 + VIT × 10 + Level × 5` |
-| Angriff (ATK) | `Waffenschaden + Hauptwert × 1,5` (Hauptwert = STR/DEX/INT je nach Klasse) |
-| Verteidigung (DEF) | Summe Rüstung + `VIT × 0,5` |
-| Angriffsintervall | `max(0,6 s, 2,0 s − DEX × 0,02 s)` |
-| Krit-Chance | `5 % + DEX × 0,5 %` (max. 50 %), Krit = ×1,5 Schaden |
+| Max HP | `50 + VIT × 10 + level × 5` |
+| Attack (ATK) | `weapon damage + main stat × 1.5` (main stat = STR/DEX/INT by class) |
+| Defense (DEF) | sum of armor + `VIT × 0.5` |
+| Attack interval | `max(0.6 s, 2.0 s − DEX × 0.02 s)` |
+| Crit chance | `5% + DEX × 0.5%` (max 50%), crit = ×1.5 damage |
 
-### Level
-- **EXP für nächstes Level:** `EXP(n) = round(50 × n^1,6)`
-  - Lv 1→2: 50 · Lv 5→6: 657 · Lv 10→11: 1.991 · Lv 20→21: 6.034
-- **Pro Level:** +3 freie Wertpunkte (manuell oder per „Auto-Verteilen“) und automatisch +1 auf den Hauptwert der Klasse.
-- **Level-Cap Prototyp:** 20. Später erweiterbar (Klassenwechsel/Prestige möglich, nicht im Scope).
+### Levels
+- **EXP to next level:** `EXP(n) = round(50 × n^1.6)`
+  - Lv 1→2: 50 · Lv 5→6: 657 · Lv 10→11: 1,991 · Lv 20→21: 6,034
+- **Per level:** +3 free stat points (manual or "auto-assign") plus an automatic +1 to the class's main stat.
+- **Prototype level cap:** 20. Can be raised later (class change/prestige possible, out of scope).
 
-### Fertigkeitslevel (Skills)
-Jede Hintergrundaktivität hat ein eigenes Level (1–99) mit eigener Kurve: `SkillEXP(n) = round(25 × n^1,5)`. Höheres Skill-Level = schnellere Ernte und Zugang zu besseren Rohstoffen.
+### Skill levels
+Each background activity has its own level (1–99) with its own curve: `SkillEXP(n) = round(25 × n^1.5)`. A higher skill level means faster gathering and access to better resources.
 
 ---
 
-## 4. Auto-Battle
+## 4. Auto-battle
 
-**Ablauf:** Der Spieler wählt eine **Zone** (z. B. „Wiese am Dorfrand“). Der Held kämpft dann endlos Welle um Welle selbstständig. Kein manuelles Eingreifen nötig.
+**Flow:** The player picks a **zone** (e.g. "Village Meadow"). The hero then fights wave after wave endlessly on their own. No manual input needed.
 
-**Regeln:**
-- 1 Held gegen 1–3 Gegner pro Welle, Gegner nacheinander als Ziel (niedrigste HP zuerst).
-- Echtzeit-Ticks mit Angriffsintervallen (siehe oben), keine Runden.
-- **Schaden:** `max(1, ATK × Zufall(0,9–1,1) − DEF_Ziel × 0,5)`, bei Krit ×1,5.
-- **Fähigkeit pro Klasse** (automatisch, Abklingzeit 8 s):
-  - Krieger: *Wirbelhieb* – trifft alle Gegner mit 120 % Schaden
-  - Waldläufer: *Doppelschuss* – 2 Treffer à 80 %
-  - Magier: *Feuerball* – 200 % auf ein Ziel
-- **Tränke:** Heiltrank wird automatisch bei < 30 % HP genutzt, wenn vorhanden.
-- **Niederlage:** Held fällt, 10 s Regeneration im Dorf, dann geht es automatisch in der Zone weiter. Kein Verlust von Items, nur Zeit.
-- **Belohnung pro Gegner:** EXP, Gold, Drop-Chance auf Material (z. B. Schleimgel, Wolfsfell).
-- **Boss:** Jede Zone hat einen Boss, der nach 10 besiegten Wellen erscheint. Sieg schaltet die nächste Zone frei.
+**Rules:**
+- 1 hero vs. 1–3 enemies per wave, enemies targeted one at a time (lowest HP first).
+- Real-time ticks based on attack intervals (see above), no turns.
+- **Damage:** `max(1, ATK × random(0.9–1.1) − target DEF × 0.5)`, ×1.5 on crit.
+- **One skill per class** (automatic, 8 s cooldown):
+  - Warrior: *Whirlwind* – hits all enemies for 120% damage
+  - Ranger: *Double Shot* – 2 hits at 80% each
+  - Mage: *Fireball* – 200% on a single target
+- **Potions:** a healing potion is used automatically below 30% HP if available.
+- **Defeat:** the hero falls, regenerates for 10 s in the village, then automatically returns to the zone. No item loss, only time.
+- **Reward per enemy:** EXP, gold, chance to drop materials (e.g. slime gel, wolf pelt).
+- **Boss:** each zone has a boss that appears after 10 cleared waves. Defeating it unlocks the next zone.
 
-**Zonen im Prototyp:**
+**Prototype zones:**
 
-| Zone | Empf. Level | Gegner | Drops | Boss |
+| Zone | Rec. level | Enemies | Drops | Boss |
 |---|---|---|---|---|
-| Wiese am Dorfrand | 1–5 | Schleim, Riesenratte | Schleimgel, Rattenfell | König-Schleim |
-| Dunkelwald | 5–12 | Wolf, Goblin | Wolfsfell, Goblin-Zahn | Goblin-Häuptling |
+| Village Meadow | 1–5 | Slime, Giant Rat | Slime Gel, Rat Pelt | King Slime |
+| Darkwood | 5–12 | Wolf, Goblin | Wolf Pelt, Goblin Tooth | Goblin Chief |
 
-**Kampf und Hintergrundaktivität:** Der Held macht *eine* Sache gleichzeitig: entweder kämpfen **oder** sammeln. Das ist die zentrale Entscheidung des Spielers. (Später: Begleiter/NPCs können parallel sammeln.)
+**Battle vs. background activity:** the hero does *one* thing at a time: either fighting **or** gathering. That is the player's core decision. (Later: companions/NPCs can gather in parallel.)
 
 ---
 
-## 5. Hintergrundaktivitäten und Offline-Fortschritt
+## 5. Background activities and offline progress
 
-### Aktivitäten (Prototyp: nur Holzfällen, der Rest folgt in Schritt 3)
+### Activities (prototype: woodcutting only, the rest follows in step 3)
 
-| Aktivität | Rohstoffe (nach Skill-Level) | Basisdauer pro Ertrag |
+| Activity | Resources (by skill level) | Base time per yield |
 |---|---|---|
-| **Holzfällen** | Kiefernholz (1), Eichenholz (10), Ahornholz (25) | 4 s |
-| Bergbau | Kupfererz (1), Eisenerz (10), Kohle (15) | 5 s |
-| Kräutersammeln | Heilkraut (1), Manablume (12) | 4 s |
-| Angeln | Forelle (1), Lachs (15) | 6 s |
+| **Woodcutting** | Pine Log (1), Oak Log (10), Maple Log (25) | 4 s |
+| Mining | Copper Ore (1), Iron Ore (10), Coal (15) | 5 s |
+| Herbalism | Healing Herb (1), Mana Flower (12) | 4 s |
+| Fishing | Trout (1), Salmon (15) | 6 s |
 
-- **Dauer pro Ertrag:** `Basisdauer × 0,99^(SkillLevel − 1)`, mit Werkzeug-Bonus (z. B. Eisenaxt −15 %).
-- Jede Aktion gibt Skill-EXP, und der Held bekommt nebenbei ein wenig Charakter-EXP (10 % der Skill-EXP).
+- **Time per yield:** `base time × 0.99^(skill level − 1)`, with tool bonus (e.g. iron axe −15%).
+- Each action grants skill EXP, and the hero also gets a little character EXP (10% of the skill EXP).
 
-### Offline-Fortschritt
-- Beim Schließen/Wechsel speichern wir `lastSeen` (Zeitstempel).
-- Beim Öffnen: `vergangeneZeit = jetzt − lastSeen`, gedeckelt auf **8 Stunden** (später durch Upgrades bis 24 h).
-- Die Simulation läuft **nicht** Tick für Tick, sondern wird berechnet:
-  - *Sammeln:* `Anzahl = floor(vergangeneZeit / DauerProErtrag)` → Rohstoffe + EXP direkt gutschreiben.
-  - *Kampf:* aus Zone und Heldenwerten wird eine durchschnittliche „Kills pro Minute“ und eine Niederlagenquote geschätzt, daraus folgen EXP, Gold und Drops (Erwartungswert, leicht randomisiert). Offline-Kampf ergibt 70 % des Online-Ertrags, damit aktives Zuschauen ein kleiner Bonus bleibt.
-- Rückkehr-Dialog: „Während du weg warst (3 h 12 min): +540 Kiefernholz, Holzfällen Lv 7 → 9“.
-- **Schutz gegen Uhr-Tricks:** Negative oder unrealistische Zeitsprünge werden ignoriert (später optional Serverzeit).
+### Offline progress
+- On close/tab switch we save `lastSeen` (timestamp).
+- On open: `elapsed = now − lastSeen`, capped at **8 hours** (later raisable to 24 h via upgrades).
+- The simulation does **not** run tick by tick; it is computed:
+  - *Gathering:* `count = floor(elapsed / timePerYield)` → resources + EXP credited directly.
+  - *Battle:* from zone and hero stats we estimate average kills per minute and a defeat rate, which yield EXP, gold and drops (expected value, slightly randomized). Offline battle gives 70% of the online yield, so actively watching stays a small bonus.
+- Welcome-back dialog: "While you were away (3 h 12 min): +540 Pine Logs, Woodcutting Lv 7 → 9".
+- **Clock-cheat protection:** negative or unrealistic time jumps are ignored (optional server time later).
 
-**Hinweis iPhone:** Eine Web-App läuft im Hintergrund auf iOS nicht weiter. Das ist kein Problem, weil der Fortschritt immer beim Öffnen berechnet wird. Push-Benachrichtigungen („Dein Lager ist voll“) sind für installierte PWAs ab iOS 16.4 möglich, aber nicht im Prototyp.
+**iPhone note:** a web app does not keep running in the background on iOS. That is fine, because progress is always computed on open. Push notifications ("Your storage is full") are possible for installed PWAs since iOS 16.4, but not in the prototype.
 
 ---
 
-## 6. Ressourcen und Crafting
+## 6. Resources and crafting
 
-### Ressourcen
-- **Gold** – aus Kämpfen und dem Verkauf von Items
-- **Rohstoffe** – aus Aktivitäten (Holz, Erz, Kräuter, Fisch)
-- **Monster-Materialien** – aus Kämpfen (Gel, Fell, Zahn)
-- **Lager:** begrenzt auf 200 Stück pro Rohstoff am Anfang, später ausbaubar (gibt einen Grund, wiederzukommen).
+### Resources
+- **Gold** – from battles and selling items
+- **Raw materials** – from activities (wood, ore, herbs, fish)
+- **Monster materials** – from battles (gel, pelt, tooth)
+- **Storage:** capped at 200 per resource at first, upgradable later (a reason to come back).
 
-### Werkstätten
-- **Werkbank** (Holz/Leder): Werkzeuge, Bögen, Stäbe, leichte Rüstung
-- **Schmiede** (Erz → Barren → Waffen/Rüstung)
-- **Alchemie** (Kräuter → Tränke)
+### Workstations
+- **Workbench** (wood/leather): tools, bows, staves, light armor
+- **Forge** (ore → bars → weapons/armor)
+- **Alchemy table** (herbs → potions)
 
-Crafting kostet Material und Zeit (läuft wie eine Hintergrundaktivität mit eigenem Skill-Level).
+Crafting costs materials and time (runs like a background activity with its own skill level).
 
-### Rezepte (erste Auswahl)
+### Recipes (first set)
 
-| Item | Werkstatt | Zutaten | Dauer | Effekt |
+| Item | Station | Ingredients | Time | Effect |
 |---|---|---|---|---|
-| Holzschwert | Werkbank | 10 Kiefernholz | 10 s | Waffe, Schaden 4 |
-| Kurzbogen | Werkbank | 12 Kiefernholz, 2 Rattenfell | 15 s | Waffe, Schaden 4, +2 DEX |
-| Lehrlingsstab | Werkbank | 8 Kiefernholz, 3 Schleimgel | 15 s | Waffe, Schaden 5 |
-| Steinaxt | Werkbank | 15 Kiefernholz | 10 s | Holzfällen −10 % Dauer |
-| Lederweste | Werkbank | 6 Rattenfell, 4 Wolfsfell | 30 s | Rüstung, DEF 3 |
-| Kupferbarren | Schmiede | 3 Kupfererz | 5 s | Zwischenprodukt |
-| Eisenbarren | Schmiede | 2 Eisenerz, 1 Kohle | 8 s | Zwischenprodukt |
-| Eisenschwert | Schmiede | 5 Eisenbarren, 3 Eichenholz | 45 s | Waffe, Schaden 12 |
-| Eisenaxt | Schmiede | 3 Eisenbarren, 5 Eichenholz | 40 s | Holzfällen −15 % Dauer |
-| Kleiner Heiltrank | Alchemie | 2 Heilkraut, 1 Schleimgel | 8 s | heilt 40 % HP |
+| Wooden Sword | Workbench | 10 Pine Log | 10 s | weapon, damage 4 |
+| Short Bow | Workbench | 12 Pine Log, 2 Rat Pelt | 15 s | weapon, damage 4, +2 DEX |
+| Apprentice Staff | Workbench | 8 Pine Log, 3 Slime Gel | 15 s | weapon, damage 5 |
+| Stone Axe | Workbench | 15 Pine Log | 10 s | woodcutting −10% time |
+| Leather Vest | Workbench | 6 Rat Pelt, 4 Wolf Pelt | 30 s | armor, DEF 3 |
+| Copper Bar | Forge | 3 Copper Ore | 5 s | intermediate |
+| Iron Bar | Forge | 2 Iron Ore, 1 Coal | 8 s | intermediate |
+| Iron Sword | Forge | 5 Iron Bar, 3 Oak Log | 45 s | weapon, damage 12 |
+| Iron Axe | Forge | 3 Iron Bar, 5 Oak Log | 40 s | woodcutting −15% time |
+| Minor Healing Potion | Alchemy | 2 Healing Herb, 1 Slime Gel | 8 s | heals 40% HP |
 
-### Ausrüstungsplätze
-Waffe · Kopf · Brust · Beine · Werkzeug (aktiv für die laufende Aktivität) · Accessoire.
-Später: Seltenheiten (Gewöhnlich/Selten/Episch) mit Zufallswerten, durch INT beim Crafting beeinflusst.
+### Equipment slots
+Weapon · Head · Chest · Legs · Tool (active for the current activity) · Accessory.
+Later: rarities (Common/Rare/Epic) with random stats, influenced by INT when crafting.
 
-### Quests (Ausblick Schritt 3)
-Quest-Brett im Dorf mit kurzen Aufträgen („Bringe 50 Kiefernholz“, „Besiege 20 Schleime“) gegen Gold und EXP, plus eine leichte Storyline mit der Göttin.
+### Quests (outlook, step 3)
+A quest board in the village with short tasks ("Bring 50 Pine Logs", "Defeat 20 Slimes") for gold and EXP, plus a light storyline with the goddess.
 
 ---
 
-## 7. Empfohlener Tech-Stack
+## 7. Recommended tech stack
 
-| Bereich | Wahl | Warum |
+| Area | Choice | Why |
 |---|---|---|
-| Sprache | **TypeScript** | Spielwerte und Speicherstand sind viel Datenlogik, Typen verhindern Fehler. |
-| Build | **Vite** | Schneller Dev-Server, Hot Reload, baut statische Dateien für GitHub Pages. |
-| Rendering | **PixiJS v8** (WebGL/WebGPU) | Schnellster 2D-Renderer im Browser, sehr gut auf iPhone-Safari, schlank. Isometrie ist nur eine Koordinatenumrechnung, dafür braucht es keine ganze Engine. |
-| UI (Menüs, Inventar) | **HTML/CSS als Overlay** über dem Canvas | Menüs, Listen und Texte sind in HTML viel einfacher, scharf auf Retina und barrierefrei. Das Canvas zeigt nur die Welt. |
-| Spiellogik | eigene, reine TS-Module (ohne Rendering) | Kampf, Sammeln und Offline-Berechnung sind dieselben Funktionen, testbar mit **Vitest**. |
-| Speichern | **localStorage** (JSON, versioniert) + Export/Import als Text | Reicht für einen Spielstand, einfach. Später IndexedDB oder Cloud-Sync. |
-| PWA | Web-App-Manifest + Service Worker (**vite-plugin-pwa**) | „Zum Home-Bildschirm“, Vollbild ohne Safari-Leiste, offline spielbar. |
-| Grafik | Kostenlose Isometrie-Asset-Packs (z. B. Kenney, CC0) als Platzhalter | Schnell sichtbar; eigene Grafik später austauschbar. |
-| Hosting | **GitHub Pages** über GitHub Actions | Kostenlos, automatisch bei jedem Push. |
+| Language | **TypeScript** | Game stats and save data are lots of data logic; types prevent bugs. |
+| Build | **Vite** | Fast dev server, hot reload, builds static files for GitHub Pages. |
+| Rendering | **PixiJS v8** (WebGL/WebGPU) | Fastest 2D renderer in the browser, runs very well in iPhone Safari, lightweight. Isometry is just a coordinate transform; no full engine needed. |
+| UI (menus, inventory) | **HTML/CSS overlay** on top of the canvas | Menus, lists and text are much easier in HTML, sharp on Retina and accessible. The canvas only shows the world. |
+| Game logic | plain TS modules (no rendering) | Battle, gathering and offline computation share the same functions, testable with **Vitest**. |
+| Saving | **localStorage** (versioned JSON) + export/import as text | Enough for one save, simple. IndexedDB or cloud sync later. |
+| PWA | web app manifest + service worker (**vite-plugin-pwa**) | "Add to Home Screen", fullscreen without the Safari bar, playable offline. |
+| Art | free isometric asset packs (e.g. Kenney, CC0) as placeholders | Visible results fast; custom art can be swapped in later. |
+| Hosting | **GitHub Pages** via GitHub Actions | Free, deploys automatically on every push. |
 
-**Warum nicht Phaser?** Phaser wäre auch gut, bringt aber Physik, Szenenverwaltung usw. mit, die ein Idle-Spiel kaum nutzt. PixiJS ist kleiner und lässt uns die Isometrie gezielt bauen. **Warum nicht Unity/Godot-Web?** Große Downloads, langsamer Start auf dem iPhone, schwierigeres PWA-Verhalten.
+**Why not Phaser?** Phaser would work too, but it ships physics, scene management etc. that an idle game barely uses. PixiJS is smaller and lets us build the isometry exactly as needed. **Why not Unity/Godot web export?** Large downloads, slow startup on iPhone, trickier PWA behavior.
 
-**Mobile-Details:** Hochformat zuerst, Safe-Area (Notch) beachten, große Touch-Ziele (≥ 44 pt), 30 FPS-Begrenzung im Leerlauf für Akku, Pausieren des Renderings bei verstecktem Tab.
-
----
-
-## 8. Scope des Prototyps (Schritt 2)
-
-**Drin:**
-1. Projektgerüst (Vite + TS + PixiJS), lauffähig auf dem iPhone über GitHub Pages oder lokal.
-2. Charaktererstellung: Name, Klasse (3), Herkunft (3), einfache Optik-Auswahl.
-3. Isometrische Dorf-/Waldkarte (eine Szene, ca. 20×20 Kacheln), Held als animiertes Sprite.
-4. Eine Hintergrundaktivität: **Holzfällen** mit Skill-Level und sichtbarer Animation.
-5. Auto-Battle in **einer** Zone (Wiese am Dorfrand) inkl. Boss, EXP, Level-ups, Gold, Drops.
-6. Umschalten zwischen „Holz sammeln“ und „Kämpfen“.
-7. Offline-Fortschritt (max. 8 h) mit Rückkehr-Dialog.
-8. Lokales Speichern/Laden (Autosave alle 10 s und beim Schließen).
-9. Einfaches HUD: Level, EXP-Balken, HP, Gold, Holz.
-
-**Nicht drin (Schritt 3 und später):** Crafting, Ausrüstungsslots, Quests, weitere Aktivitäten und Zonen, Sound, Cloud-Sync, Push-Benachrichtigungen, Balancing-Feinschliff.
-
-**Erfolgskriterium:** Auf dem iPhone vom Home-Bildschirm starten, Helden erstellen, 5 Minuten zuschauen und eingreifen, App schließen, nach einer Stunde wieder öffnen und den Offline-Ertrag sehen.
+**Mobile details:** portrait first, respect safe areas (notch), large touch targets (≥ 44 pt), cap at 30 FPS when idle to save battery, pause rendering when the tab is hidden.
 
 ---
 
-## 9. Offene Fragen an Sebastian
+## 8. Prototype scope (step 2)
 
-1. Ton der Welt: eher humorvoll (Isekai-Klischees auf die Schippe nehmen) oder ernst?
-2. Sollen Herkunft und Klasse so bleiben oder hast du eigene Ideen?
-3. Grafikstil: Pixel-Art oder „glatte“ Low-Poly/Cartoon-Isometrie?
-4. Ist ein 8-h-Offline-Limit für dich ok?
+**In:**
+1. Project scaffold (Vite + TS + PixiJS), runs on iPhone via GitHub Pages or locally.
+2. Character creation: name, class (3), origin (3), simple appearance options.
+3. Isometric village/forest map (one scene, ~20×20 tiles), hero as an animated sprite.
+4. One background activity: **woodcutting** with skill level and visible animation.
+5. Auto-battle in **one** zone (Village Meadow) incl. boss, EXP, level-ups, gold, drops.
+6. Switching between "chop wood" and "fight".
+7. Offline progress (max 8 h) with welcome-back dialog.
+8. Local save/load (autosave every 10 s and on close).
+9. Simple HUD: level, EXP bar, HP, gold, wood.
+
+**Out (step 3 and later):** crafting, equipment slots, quests, more activities and zones, sound, cloud sync, push notifications, balancing polish.
+
+**Success criterion:** launch from the iPhone home screen, create a hero, watch and interact for 5 minutes, close the app, reopen it an hour later and see the offline gains.
+
+---
+
+## 9. Open questions for Sebastian
+
+1. Tone of the world: humorous (poking fun at isekai clichés) or serious?
+2. Keep the origins and classes as they are, or do you have your own ideas?
+3. Art style: pixel art or "smooth" low-poly/cartoon isometric?
+4. Is an 8-hour offline cap okay for you?
