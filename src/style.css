@@ -131,9 +131,16 @@ h3 {
 
 /* ------------------------------------------------------------- creation */
 
-body.creating #ui {
+/* The creation screen is its own full-screen scroll container. #ui itself
+   ignores touches (pointer-events: none) so the canvas can get them, and iOS
+   cannot touch-scroll an element like that. */
+.creation-root {
+  position: absolute;
+  inset: 0;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
   background: radial-gradient(circle at 50% 0%, #34405c, var(--bg) 70%);
 }
 
@@ -514,6 +521,9 @@ body.creating #ui {
 }
 
 .sheet-body {
+  min-height: 0; /* lets the flex child shrink so it can scroll */
+  overscroll-behavior: contain;
+  touch-action: pan-y;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
 }

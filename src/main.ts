@@ -25,9 +25,7 @@ async function boot(): Promise<void> {
     await startGame(saved);
     return;
   }
-  document.body.classList.add('creating');
   showCreation(uiRoot, async (input) => {
-    document.body.classList.remove('creating');
     const state = createGame(input, Date.now());
     saveGame(state, localStorage);
     await startGame(state, true);
