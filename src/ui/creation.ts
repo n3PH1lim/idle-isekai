@@ -7,7 +7,9 @@ import { heroSvg } from './heroSvg';
 
 const hex = (n: number) => '#' + n.toString(16).padStart(6, '0');
 
-export function showCreation(root: HTMLElement, onDone: (input: NewHeroInput) => void): void {
+export function showCreation(uiRoot: HTMLElement, onDone: (input: NewHeroInput) => void): void {
+  const root = h('div', { class: 'creation-root' });
+  uiRoot.replaceChildren(root);
   root.replaceChildren(prologue(() => form(root, onDone)));
 }
 
@@ -113,6 +115,7 @@ function form(root: HTMLElement, onDone: (input: NewHeroInput) => void): void {
     if (valid()) onDone({ ...choice, look: { ...choice.look } });
   });
 
+  root.scrollTop = 0;
   root.replaceChildren(
     h(
       'div',
